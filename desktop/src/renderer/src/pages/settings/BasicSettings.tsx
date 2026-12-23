@@ -541,6 +541,10 @@ const BasicSettings: React.FC<BasicSettingsProps> = ({
     ...(currentMeta?.models || []).map((m) => ({ value: m, label: m })),
     { value: '__custom__', label: t('config_custom_option') },
   ]
+  // Inferway is the model provider this build ships with; when the active
+  // provider is a custom (OpenAI-compatible) one, offer a discreet recharge link.
+  const showInferwayRecharge = provider.startsWith('custom:') || (config?.bot_type || '').startsWith('custom:')
+  const inferwayRechargeUrl = 'https://inferway.ai/r/C8EJGF7G'
 
   return (
     <div className="grid gap-5">
@@ -649,6 +653,20 @@ const BasicSettings: React.FC<BasicSettingsProps> = ({
                 <ArrowRight size={13} />
               </span>
             </button>
+          )}
+
+          {showInferwayRecharge && (
+            <div className="flex justify-end">
+              <a
+                href={inferwayRechargeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs text-content-tertiary hover:text-accent underline decoration-dotted underline-offset-2"
+              >
+                额度不足？Inferway 充值 / 获取额度
+                <ArrowRight size={11} />
+              </a>
+            </div>
           )}
 
           <SaveRow
