@@ -73,6 +73,20 @@ function collectBackendBinaries() {
   return rels
 }
 
+// Bundle helper CLIs placed in resources/bin by the build script (node for the
+// video skill, opencode for the OpenCode Agent, rg for fast file search) plus
+// the upstream MIT license. macOS uses this config; Windows uses
+// electron-builder.win.js which adds the same files with .exe names.
+config.extraResources = [
+  ...(config.extraResources || []),
+  {
+    from: 'resources/bin',
+    to: 'bin',
+    filter: process.platform === 'darwin' ? ['rg', 'node', 'opencode'] : ['rg.exe', 'node.exe', 'opencode.exe'],
+  },
+  { from: '../LICENSE', to: 'LICENSE' },
+]
+
 if (process.platform === 'darwin') {
   const binaries = collectBackendBinaries()
   console.log(`[electron-builder.js] injecting ${binaries.length} backend binaries into mac.binaries`)
