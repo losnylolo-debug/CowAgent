@@ -266,10 +266,23 @@ const PermissionDeniedHint: React.FC<{ mode?: string }> = ({ mode }) => {
   )
 }
 
-/** Renders an ordered list of assistant steps (thinking / content / tool). */
-const MessageSteps: React.FC<{ steps: MessageStep[] }> = ({ steps }) => {
+/** Placeholder "working" icon: a spinning loader. Swap this for the brand's
+ *  animated Newbeebot mark later (an .svg/.gif asset or a tiny component);
+ *  everything else in the collapsed row stays the same. */
+const RunningIcon: React.FC = () => (
+  <Loader2 size={13} className="text-accent animate-spin flex-shrink-0" />
+)
+
+/** Renders an ordered list of assistant steps (thinking / content / tool).
+ *  When `running`, the steps fold into one calm "working" line with a spinning
+ *  icon and a step count; the details stay one click away instead of streaming
+ *  a wall of rows while the reply executes. Once the reply finishes, the full
+ *  list shows again. */
+const MessageSteps: React.FC<{ steps: MessageStep[]; running?: boolean }> = ({ steps, running = false }) => {
+  const [expanded, setExpanded] = useState(false)
   if (!steps.length) return null
-  return (
+
+  const list = (
     <div>
       {steps.map((step, i) => {
         if (step.type === 'thinking') return <ThinkingStep key={i} content={step.content || ''} />
@@ -284,6 +297,23 @@ const MessageSteps: React.FC<{ steps: MessageStep[] }> = ({ steps }) => {
           )
         return null
       })}
+    </div>
+  )
+
+  if (!running) return list
+
+  return (
+    <div>
+      <div
+        className="flex items-center gap-2 cursor-pointer select-none text-xs text-content-tertiary hover:text-content-secondary transition-colors"
+        onClick={() => setExpanded((v) => !v)}
+      >
+        <RunningIcon />
+        <span className="flex-1">{t('reply_running')}</span>
+        <span className="opacity-60">{steps.length === 1 ? '1 step' : `${steps.length} steps`}</span>
+        <ChevronRight size={11} className={`transition-transform opacity-50 ${expanded ? 'rotate-90' : ''}`} />
+      </div>
+      {expanded && <div className="mt-1.5">{list}</div>}
     </div>
   )
 }

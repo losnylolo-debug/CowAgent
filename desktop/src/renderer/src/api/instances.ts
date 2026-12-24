@@ -120,7 +120,7 @@ export async function deviceInfo(): Promise<{ name: string; platform: string; ap
   ])
   const ua = navigator.userAgent
   const system = /Mac/.test(ua) ? 'macOS' : /Windows/.test(ua) ? 'Windows' : /Linux/.test(ua) ? 'Linux' : ''
-  const name = host || (system ? `CowAgent Desktop · ${system}` : 'CowAgent Desktop')
+  const name = host || (system ? `Newbeebot Desktop · ${system}` : 'Newbeebot Desktop')
   return { name: name.slice(0, 60), platform: 'desktop', app_version: version || '' }
 }
 

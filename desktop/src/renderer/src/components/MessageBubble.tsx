@@ -309,7 +309,7 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({
               a reply closed without an answer has no use for. */}
           {(hasSteps || hasLiveReasoning || status) && (
             <div className={status && !message.content ? '' : 'mb-2.5 pb-2 border-b border-dashed border-default'}>
-              {hasSteps && <MessageSteps steps={message.steps!} />}
+              {hasSteps && <MessageSteps steps={message.steps!} running={status === 'running' || !!message.isStreaming} />}
               {/* Live reasoning is the current, not-yet-committed thinking, so it
                   must render after all committed steps (tools/thinking), not at
                   the very top of the bubble. */}
